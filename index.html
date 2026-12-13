@@ -14,12 +14,11 @@
 <style>
 :root{
   --cream:#FFF4DE; --red:#B61028; --pink:#FFD3CA; --brown:#451A13;
-  --rule:#E5CFAE; --rule-red:#D4485C; --muted:#8A6A5E;
+  --rule:#E5CFAE; --rule-red:#D4485C; --muted:#8A6A5E; --card:#FFFBF3;
   --ease-out:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.77,0,.18,1);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'Roboto',Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;color:var(--brown)}
 #bg{position:absolute;inset:0;background:var(--cream)}
 #wipe{position:absolute;inset:0;background:var(--red);clip-path:inset(0 0 1080px 1920px);will-change:clip-path}
@@ -32,35 +31,66 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
 .hero{font-size:112px;line-height:1.08;font-weight:900;letter-spacing:-2px;color:var(--red)}
 .title{font-size:72px;line-height:1.1;font-weight:700;letter-spacing:-1px;color:var(--red)}
 .red .title{color:var(--cream)}
+.eyebrow{left:224px;top:100px;width:1400px;font-size:22px;line-height:32px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--muted)}
+.red .eyebrow{color:var(--pink)}
 .lead{font-size:44px;line-height:1.25;font-weight:700}
 .body{font-size:34px;line-height:1.4}
 .red .body{color:var(--cream)}
 .soft{color:var(--pink)}
 .note{font-size:24px;line-height:1.4;color:var(--red)}
+.red .note{color:var(--pink)}
 .org{font-size:26px;line-height:1.35;font-weight:500}
 .accent{color:var(--red)}
 .bar{width:72px;height:8px;background:var(--cream)}
 .link{font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.red .link{color:var(--cream)}
 .link:hover{text-decoration-thickness:5px}
-.card{background:#FFFBF3;border:2px solid var(--rule);border-radius:20px;box-shadow:0 24px 60px rgba(69,26,19,.14)}
+.card{background:var(--card);border:2px solid var(--rule);border-radius:20px;box-shadow:0 24px 60px rgba(69,26,19,.14)}
 .dot{width:72px;height:72px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:var(--cream)}
-.row{display:flex;align-items:baseline;border-top:2px solid var(--rule);padding:26px 0}
-.row-label{width:380px;flex:none;font-size:40px;font-weight:700;color:var(--red)}
 .col-head{padding-bottom:20px;font-size:48px;font-weight:700;border-bottom:4px solid var(--brown)}
 .col-head.next{border-color:var(--red);color:var(--red)}
 .big-year{font-size:240px;line-height:1;font-weight:900;letter-spacing:-6px;color:var(--cream)}
+.step h3{font-size:40px;line-height:1.2;font-weight:700}
+.step p{margin-top:14px;font-size:30px;line-height:1.4}
+.stat-card{padding:40px;display:flex;flex-direction:column}
+.stat-label{font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red)}
+.stat-value{margin-top:8px;font-size:104px;line-height:1.05;font-weight:900;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+.stat-status{font-size:24px;color:var(--muted)}
+.stat-def{margin-top:24px;padding-top:24px;border-top:2px solid var(--rule);font-size:28px;line-height:1.4}
+.qr{background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+
+/* phone + reel */
+.phone{border-radius:56px;background:#1A0A07;padding:16px;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--cream)}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.phone.has-video .screen video{opacity:1}
+.phone.has-video .poster{opacity:0}
+.poster{position:absolute;inset:0;padding:56px 44px;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .5s}
+.play{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;background:var(--red);box-shadow:0 12px 40px rgba(182,16,40,.45);display:flex;align-items:center;justify-content:center}
+.play::after{content:"";margin-left:10px;border-left:44px solid var(--cream);border-top:28px solid transparent;border-bottom:28px solid transparent}
+.phone.has-video .play{display:none}
+.slide.in .play{animation:pulse 2.4s ease-in-out 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+
+/* loop */
+.ring-track{fill:none;stroke:var(--rule);stroke-width:4}
+.ring-draw{fill:none;stroke:var(--red);stroke-width:4;stroke-dasharray:100;stroke-dashoffset:0}
+.slide.in .ring-draw{animation:draw 1600ms var(--ease-io) both;animation-delay:calc(var(--d,0ms) + 200ms)}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.runner{opacity:0}
+.slide.in .runner{animation:fade 400ms ease-out both;animation-delay:calc(var(--d,0ms) + 1800ms)}
 
 /* entrance motion: runs when a slide gets .in */
-.slide.in [data-a]{animation-duration:900ms;animation-fill-mode:both;animation-timing-function:var(--ease-out);
-  animation-delay:calc(var(--d,0ms) + var(--i,0) * 90ms)}
 .slide [data-a]{opacity:0}
-.slide.in [data-a]{opacity:1}
+.slide.in [data-a]{opacity:1;animation-duration:900ms;animation-fill-mode:both;animation-timing-function:var(--ease-out);
+  animation-delay:calc(var(--d,0ms) + var(--i,0) * 90ms)}
 .slide.in [data-a=rise]{animation-name:rise}
 .slide.in [data-a=left]{animation-name:fromLeft}
 .slide.in [data-a=right]{animation-name:fromRight}
 .slide.in [data-a=fade]{animation-name:fade}
 .slide.in [data-a=zoom]{animation-name:zoom;animation-duration:1100ms}
 .slide.in [data-a=card]{animation-name:card;animation-duration:1100ms}
+.slide.in [data-a=phone]{animation-name:phone;animation-duration:1300ms}
 .slide.in [data-a=pop]{animation-name:pop;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
 .slide.in [data-a=grow]{animation-name:grow;transform-origin:left center;animation-duration:1200ms}
 .slide.in [data-a=growY]{animation-name:growY;transform-origin:center top;animation-duration:1000ms}
@@ -71,6 +101,7 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
 @keyframes fromRight{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
 @keyframes zoom{from{opacity:0;transform:scale(.55);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 @keyframes card{from{opacity:0;transform:translateY(120px) rotate(4deg) scale(.96)}to{opacity:1;transform:none}}
+@keyframes phone{from{opacity:0;transform:translateY(260px) rotate(-6deg)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes grow{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:none}}
 @keyframes growY{from{opacity:1;transform:scaleY(0)}to{opacity:1;transform:none}}
@@ -86,11 +117,13 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
 /* HUD */
 #hud{position:absolute;left:0;right:0;bottom:0;height:80px;pointer-events:none;z-index:5}
 #progress{position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(.1);transition:transform 900ms var(--ease-io)}
-#count{position:absolute;right:56px;bottom:30px;font-size:22px;font-weight:500;letter-spacing:2px;color:var(--brown);opacity:.65;font-variant-numeric:tabular-nums;transition:color 500ms}
-#hint{position:absolute;left:128px;bottom:30px;font-size:22px;color:var(--brown);opacity:.55;transition:opacity 600ms}
-#stage[data-bg=red] #count,#stage[data-bg=red] #hint{color:var(--cream)}
+#count{position:absolute;right:56px;bottom:30px;font-size:22px;font-weight:500;letter-spacing:2px;color:var(--brown);opacity:.65;font-variant-numeric:tabular-nums}
+#timer{position:absolute;right:200px;bottom:30px;font-size:22px;font-weight:500;letter-spacing:2px;color:var(--brown);opacity:0;font-variant-numeric:tabular-nums;transition:opacity .3s}
+#timer.show{opacity:.65}
+#section{position:absolute;left:128px;bottom:30px;font-size:20px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--brown);opacity:.5}
+#stage[data-bg=red] #count,#stage[data-bg=red] #section,#stage[data-bg=red] #timer{color:var(--cream)}
 #stage[data-bg=red] #progress{background:var(--cream)}
-#stage[data-wipe=panel] #count{color:var(--cream)}
+#stage[data-wipe=panel] #count,#stage[data-wipe=panel] #timer{color:var(--cream)}
 #stage[data-wipe=panel] #progress{background:var(--brown)}
 
 .nav{position:fixed;top:0;bottom:0;width:30%;z-index:10;cursor:pointer;background:none;border:0;padding:0}
@@ -98,19 +131,19 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
 .nav:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
 
 @media (prefers-reduced-motion: reduce){
-  .slide.in [data-a],.slide.in .w>span{animation-duration:1ms!important;animation-delay:0ms!important}
+  .slide.in [data-a],.slide.in .w>span,.slide.in .ring-draw{animation-duration:1ms!important;animation-delay:0ms!important}
+  .slide.in .play{animation:none}
   #progress{transition:none}
 }
 </style>
 </head>
 <body>
-<div id="viewport">
 <div id="stage" data-bg="cream">
   <div id="bg"></div>
   <div id="wipe"></div>
 
-  <!-- 1 -->
-  <section class="slide" data-bg="cream" data-wipe="panel" aria-label="Slide 1">
+  <!-- 1 · THE HOOK -->
+  <section class="slide" data-bg="cream" data-wipe="panel" data-section="Pitch · 3 min" aria-label="1. The hook">
     <p class="pin big-year" data-a="year" style="left:1248px;top:660px;width:640px;--i:4">2026</p>
     <div class="pin" data-a="grow" style="left:1256px;top:928px;width:560px;height:2px;background:var(--rule-red);--i:6"></div>
     <img class="pin" data-a="fade" src="logo.png" alt="jammie.ai" style="left:128px;top:104px;width:140px;height:121px;object-fit:contain;--i:0">
@@ -120,20 +153,21 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     <p class="pin" data-a="rise" style="left:128px;top:880px;width:700px;font-size:36px;line-height:1.3;font-weight:500;--i:7">Jam Your 2027</p>
   </section>
 
-  <!-- 2 -->
-  <section class="slide red" data-bg="red" data-wipe="full" aria-label="Slide 2">
-    <div class="pin bar" data-a="grow" style="left:128px;top:112px;--i:0"></div>
+  <!-- 2 · MARKETING IS BROKEN -->
+  <section class="slide" data-bg="cream" data-wipe="bar" data-section="Pitch · 3 min" aria-label="2. Marketing is broken">
+    <p class="pin eyebrow" data-a="fade" style="--i:0">02 · Marketing is broken</p>
     <h2 class="pin title" data-split style="left:128px;top:150px;width:1600px;--i:0">Why share a waitlist link?</h2>
-    <p class="pin" data-a="zoom" data-count="20" style="left:116px;top:330px;width:700px;font-size:340px;line-height:1;font-weight:900;letter-spacing:-10px;color:var(--cream);--i:2">20</p>
-    <p class="pin soft" data-a="rise" style="left:128px;top:690px;width:700px;font-size:56px;line-height:1.2;font-weight:700;--i:4">seconds to play</p>
-    <p class="pin soft" data-a="fade" style="left:128px;top:780px;width:600px;font-size:28px;font-style:italic;--i:6">Estimated play time</p>
-    <div class="pin" data-a="growY" style="left:900px;top:340px;width:2px;height:520px;background:var(--rule-red);--i:3"></div>
-    <p class="pin" data-a="right" style="left:980px;top:336px;width:812px;font-size:44px;line-height:1.3;font-weight:700;color:var(--cream);--i:3">A founder has a reason to post about their year. What would make them mention Jammie?</p>
-    <p class="pin body" data-a="right" style="left:980px;top:640px;width:780px;--i:5">We turn five answers into a sandwich and a meme they can share. They see the waitlist invitation with their result.</p>
+    <p class="pin lead" data-a="rise" style="left:128px;top:320px;width:900px;font-size:52px;line-height:1.25;--i:3">A founder has a reason to post about their year. What would make them mention Jammie?</p>
+    <p class="pin body" data-a="rise" style="left:128px;top:640px;width:840px;--i:5">We turn five answers into a sandwich and a meme they can share. They see the waitlist invitation with their result.</p>
+    <div class="pin" data-a="growY" style="left:1110px;top:320px;width:2px;height:560px;background:var(--rule);--i:3"></div>
+    <p class="pin" data-a="zoom" data-count="20" style="left:1190px;top:300px;width:600px;font-size:340px;line-height:1;font-weight:900;letter-spacing:-10px;color:var(--red);--i:3">20</p>
+    <p class="pin" data-a="rise" style="left:1200px;top:660px;width:600px;font-size:56px;line-height:1.2;font-weight:700;--i:5">seconds to play</p>
+    <p class="pin" data-a="fade" style="left:1200px;top:750px;width:600px;font-size:28px;font-style:italic;color:var(--muted);--i:7">Estimated play time</p>
   </section>
 
-  <!-- 3 -->
-  <section class="slide" data-bg="cream" data-wipe="bar" aria-label="Slide 3">
+  <!-- 3 · YOUR PERSON -->
+  <section class="slide" data-bg="cream" data-wipe="bar" data-section="Pitch · 3 min" aria-label="3. Your person">
+    <p class="pin eyebrow" data-a="fade" style="--i:0">03 · Your person</p>
     <h2 class="pin title" data-split style="left:128px;top:150px;width:1000px;--i:0">Who would post this?</h2>
     <p class="pin lead" data-a="rise" style="left:128px;top:300px;width:920px;--i:2">Think of Alex, a founder who packed orders and ran every campaign.</p>
     <p class="pin body" data-a="rise" style="left:128px;top:480px;width:860px;--i:3">Alex can tag the teammate who helped get those orders out. They both know what the joke means.</p>
@@ -152,48 +186,84 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     </div>
   </section>
 
-  <!-- 4 -->
-  <section class="slide" data-bg="cream" data-wipe="bar" aria-label="Slide 4">
+  <!-- 4 · THE LOOP -->
+  <section class="slide" data-bg="cream" data-wipe="bar" data-section="Pitch · 3 min" aria-label="4. The loop">
+    <p class="pin eyebrow" data-a="fade" style="--i:0">04 · The loop</p>
     <h2 class="pin title" data-split style="left:128px;top:150px;width:1600px;--i:0">How one player invites the next</h2>
-    <div class="pin" data-a="grow" style="left:164px;top:415px;width:1290px;height:2px;background:var(--rule);--i:2"></div>
-    <div class="pin" style="left:128px;top:380px;width:372px"><div class="dot" data-a="pop" style="--i:3">1</div><div data-a="rise" style="--i:4"><h3 style="margin-top:40px;font-size:40px;line-height:1.2;font-weight:700">Play</h3><p class="body" style="margin-top:20px;font-size:30px">Pick a role and answer five questions. No login needed. The game saves no answers.</p></div></div>
-    <div class="pin" style="left:558px;top:380px;width:372px"><div class="dot" data-a="pop" style="--i:5">2</div><div data-a="rise" style="--i:6"><h3 style="margin-top:40px;font-size:40px;line-height:1.2;font-weight:700">Get the joke</h3><p class="body" style="margin-top:20px;font-size:30px">Two personal Bet Cards turn the year into a sandwich and a meme.</p></div></div>
-    <div class="pin" style="left:988px;top:380px;width:372px"><div class="dot" data-a="pop" style="--i:7">3</div><div data-a="rise" style="--i:8"><h3 style="margin-top:40px;font-size:40px;line-height:1.2;font-weight:700">Post the cards</h3><p class="body" style="margin-top:20px;font-size:30px">Tag a teammate on LinkedIn or Instagram and include the challenge link.</p></div></div>
-    <div class="pin" style="left:1418px;top:380px;width:372px"><div class="dot" data-a="pop" style="--i:9">4</div><div data-a="rise" style="--i:10"><h3 style="margin-top:40px;font-size:40px;line-height:1.2;font-weight:700">A friend plays</h3><p class="body" style="margin-top:20px;font-size:30px">The teammate taps the link and starts their own quiz. Each result invites a share.</p></div></div>
+    <svg class="pin" style="left:660px;top:310px" width="600" height="600" viewBox="0 0 600 600" aria-hidden="true">
+      <circle class="ring-track" cx="300" cy="300" r="260"/>
+      <circle class="ring-draw" cx="300" cy="300" r="260" pathLength="100" transform="rotate(-90 300 300)"/>
+      <g fill="none" stroke="#B61028" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M290 28 L304 40 L290 52"/><path d="M548 290 L560 304 L572 290"/>
+        <path d="M310 548 L296 560 L310 572"/><path d="M28 310 L40 296 L52 310"/>
+      </g>
+      <circle class="runner" r="10" fill="#B61028">
+        <animateMotion dur="6s" repeatCount="indefinite" path="M300 40 a260 260 0 1 1 0 520 a260 260 0 1 1 0 -520"/>
+      </circle>
+    </svg>
+    <p class="pin" data-a="fade" style="left:800px;top:560px;width:320px;font-size:32px;line-height:1.3;font-weight:700;text-align:center;--i:10">Each result invites a share.</p>
+    <div class="pin dot" data-a="pop" style="left:740px;top:390px;--i:3">1</div>
+    <div class="pin dot" data-a="pop" style="left:1108px;top:390px;--i:5">2</div>
+    <div class="pin dot" data-a="pop" style="left:1108px;top:758px;--i:7">3</div>
+    <div class="pin dot" data-a="pop" style="left:740px;top:758px;--i:9">4</div>
+    <div class="pin step" data-a="left" style="left:128px;top:360px;width:560px;text-align:right;--i:4"><h3>Play</h3><p>Pick a role and answer five questions. No login needed. The game saves no answers.</p></div>
+    <div class="pin step" data-a="right" style="left:1232px;top:360px;width:560px;--i:6"><h3>Get the joke</h3><p>Two personal Bet Cards turn the year into a sandwich and a meme.</p></div>
+    <div class="pin step" data-a="right" style="left:1232px;top:728px;width:560px;--i:8"><h3>Post the cards</h3><p>Tag a teammate on LinkedIn or Instagram and include the challenge link.</p></div>
+    <div class="pin step" data-a="left" style="left:128px;top:728px;width:560px;text-align:right;--i:10"><h3>A friend plays</h3><p>The teammate taps the link and starts their own quiz.</p></div>
   </section>
 
-  <!-- 5 -->
-  <section class="slide" data-bg="pink" data-wipe="bar" aria-label="Slide 5">
+  <!-- 5 · PLAY THE REEL -->
+  <section class="slide red" data-bg="red" data-wipe="full" data-section="Pitch · 3 min" data-reel aria-label="5. Play the reel">
+    <div class="pin bar" data-a="grow" style="left:128px;top:112px;--i:0"></div>
+    <p class="pin eyebrow" data-a="fade" style="--i:0">05 · Play the reel</p>
     <h2 class="pin title" data-split style="left:128px;top:150px;width:1000px;--i:0">What did 2026 taste like?</h2>
-    <p class="pin" data-split style="left:128px;top:290px;width:1000px;font-size:104px;line-height:1.08;font-weight:900;letter-spacing:-2px;--i:3">PB&amp;J with yellow mustard.</p>
-    <p class="pin" data-a="left" style="left:128px;top:560px;width:1000px;font-size:56px;line-height:1.2;font-weight:700;font-style:italic;color:var(--red);--i:7">Weird but works. 7/10.</p>
-    <p class="pin body" data-a="rise" style="left:128px;top:690px;width:900px;--i:8">The label counts Happy, Oops and Crazy moments and gives Alex a tip for 2027.</p>
-    <p class="pin note" data-a="fade" style="left:128px;top:900px;width:900px;--i:10">[Concept preview. Instagram reel link and views pending.]</p>
-    <div class="pin card" data-a="card" style="left:1250px;top:140px;width:540px;height:675px;padding:48px;display:flex;flex-direction:column;justify-content:space-between;--i:2">
-      <p style="font-size:44px;line-height:1.15;font-weight:900;color:var(--red)">Who’s unwrapping 2026?</p>
-      <p style="font-size:200px;line-height:1;font-weight:900;letter-spacing:-6px">2026</p>
-      <div><div style="height:2px;background:var(--rule);margin-bottom:24px"></div><p style="font-size:32px;line-height:1.25;font-weight:700">Your year in five questions.</p></div>
+    <p class="pin" data-split style="left:128px;top:290px;width:1000px;font-size:96px;line-height:1.08;font-weight:900;letter-spacing:-2px;color:var(--cream);--i:3">PB&amp;J with yellow mustard.</p>
+    <p class="pin soft" data-a="left" style="left:128px;top:530px;width:1000px;font-size:56px;line-height:1.2;font-weight:700;font-style:italic;--i:7">Weird but works. 7/10.</p>
+    <p class="pin body" data-a="rise" style="left:128px;top:640px;width:900px;--i:8">The label counts Happy, Oops and Crazy moments and gives Alex a tip for 2027.</p>
+    <div class="pin" data-a="grow" style="left:128px;top:806px;width:900px;height:2px;background:var(--rule-red);--i:9"></div>
+    <p class="pin soft" data-a="fade" style="left:128px;top:830px;width:300px;font-size:22px;font-weight:700;letter-spacing:4px;text-transform:uppercase;--i:9">Reel views</p>
+    <p class="pin" data-a="rise" data-key="views" style="left:128px;top:866px;width:500px;font-size:88px;line-height:1;font-weight:900;letter-spacing:-2px;color:var(--cream);--i:10">—</p>
+    <p class="pin note" data-a="fade" data-pending="views" style="left:560px;top:880px;width:520px;--i:11">[Instagram reel link and views pending.]</p>
+    <div class="pin phone" id="phone" data-a="phone" style="left:1320px;top:100px;width:460px;height:880px;--i:2">
+      <div class="screen">
+        <div class="poster">
+          <p style="font-size:44px;line-height:1.15;font-weight:900;color:var(--red)">Who’s unwrapping 2026?</p>
+          <div><div style="height:2px;background:var(--rule);margin-bottom:20px"></div><p style="font-size:30px;line-height:1.25;font-weight:700">Your year in five questions.</p></div>
+        </div>
+        <div class="play"></div>
+        <video id="reel" src="reel.mp4" muted playsinline loop preload="auto"></video>
+      </div>
     </div>
   </section>
 
-  <!-- 6 -->
-  <section class="slide" data-bg="cream" data-wipe="bar" aria-label="Slide 6">
+  <!-- 6 · THE NUMBERS -->
+  <section class="slide" data-bg="cream" data-wipe="bar" data-section="Pitch · 3 min" aria-label="6. The numbers">
+    <p class="pin eyebrow" data-a="fade" style="--i:0">06 · The numbers</p>
     <h2 class="pin title" data-split style="left:128px;top:150px;width:1664px;--i:0">How many players joined the waitlist?</h2>
-    <p class="pin" data-split style="left:128px;top:270px;width:1600px;font-size:96px;line-height:1.1;font-weight:900;letter-spacing:-2px;--i:4">We don’t know yet.</p>
-    <div class="pin" style="left:128px;top:440px;width:1664px">
-      <div class="row" data-a="left" style="--i:7"><p class="row-label">Play</p><p class="body">Count quiz starts and finished results.</p></div>
-      <div class="row" data-a="left" style="--i:8"><p class="row-label">Share</p><p class="body">Divide confirmed shares by finished results.</p></div>
-      <div class="row" data-a="left" style="--i:9"><p class="row-label">Referral</p><p class="body">Count players who start from a friend’s link.</p></div>
-      <div class="row" data-a="left" style="border-bottom:2px solid var(--rule);--i:10"><p class="row-label">Waitlist</p><p class="body">Compare tagged clicks with sign-ups Jammie confirms.</p></div>
+    <p class="pin" data-split data-headline="numbers" style="left:128px;top:262px;width:1600px;font-size:88px;line-height:1.1;font-weight:900;letter-spacing:-2px;--i:4">We don’t know yet.</p>
+    <div class="pin card stat-card" data-a="rise" style="left:128px;top:420px;width:500px;--i:6">
+      <p class="stat-label">Played</p><p class="stat-value" data-key="played">—</p><p class="stat-status" data-status="played">Pending</p>
+      <p class="stat-def">Count quiz starts and finished results.</p>
     </div>
-    <p class="pin note" data-a="fade" style="left:128px;top:920px;width:1400px;--i:12">[Verified counts for plays, results, shares, referrals, clicks and sign-ups are pending.]</p>
+    <p class="pin" data-a="left" style="left:628px;top:560px;width:82px;font-size:64px;font-weight:700;text-align:center;color:var(--red);--i:7">→</p>
+    <div class="pin card stat-card" data-a="rise" style="left:710px;top:420px;width:500px;--i:8">
+      <p class="stat-label">Shared</p><p class="stat-value" data-key="shared">—</p><p class="stat-status" data-status="shared">Pending</p>
+      <p class="stat-def">Divide confirmed shares by finished results. Count players who start from a friend’s link.</p>
+    </div>
+    <p class="pin" data-a="left" style="left:1210px;top:560px;width:82px;font-size:64px;font-weight:700;text-align:center;color:var(--red);--i:9">→</p>
+    <div class="pin card stat-card" data-a="rise" style="left:1292px;top:420px;width:500px;--i:10">
+      <p class="stat-label">Waitlist</p><p class="stat-value" data-key="waitlist">—</p><p class="stat-status" data-status="waitlist">Pending</p>
+      <p class="stat-def">Compare tagged clicks with sign-ups Jammie confirms.</p>
+    </div>
+    <p class="pin note" data-a="fade" data-pending="numbers" style="left:128px;top:930px;width:1400px;--i:12">[Verified counts for plays, results, shares, referrals, clicks and sign-ups are pending.]</p>
   </section>
 
-  <!-- 7 -->
-  <section class="slide" data-bg="cream" data-wipe="bar" aria-label="Slide 7">
+  <!-- 7 · WHAT WE LEARNED -->
+  <section class="slide" data-bg="cream" data-wipe="bar" data-section="Pitch · 3 min" aria-label="7. What we learned">
+    <p class="pin eyebrow" data-a="fade" style="--i:0">07 · What we learned</p>
     <h2 class="pin title" data-split style="left:128px;top:150px;width:1600px;--i:0">What the challenge link misses</h2>
     <div class="pin" style="left:128px;top:310px;width:780px;display:flex;flex-direction:column;gap:44px">
-      <h3 class="col-head" data-a="left" style="--i:3">Today</h3>
+      <h3 class="col-head" data-a="left" style="--i:3">What broke</h3>
       <p class="body" data-a="left" style="--i:4">The link opens the quiz, but we can’t tell who invited whom.</p>
       <p class="body" data-a="left" style="--i:5">Jammie collects sign-ups on its own site. We can’t confirm them from the game alone.</p>
     </div>
@@ -204,30 +274,36 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     </div>
   </section>
 
-  <!-- 8 -->
-  <section class="slide red" data-bg="red" data-wipe="full" aria-label="Slide 8">
-    <div class="pin bar" data-a="grow" style="left:128px;top:112px;--i:0"></div>
+  <!-- 8 · WHY JAMMIE WINS -->
+  <section class="slide" data-bg="cream" data-wipe="bar" data-section="Pitch · 3 min" aria-label="8. Why Jammie wins">
+    <p class="pin eyebrow" data-a="fade" style="--i:0">08 · Why Jammie wins</p>
     <h2 class="pin title" data-split style="left:128px;top:150px;width:1600px;--i:0">Why Jammie fits</h2>
-    <p class="pin" data-split style="left:128px;top:300px;width:1500px;font-size:84px;line-height:1.15;font-weight:700;font-style:italic;letter-spacing:-1px;color:var(--cream);--i:3">“Five scoops told us a lot. Imagine your whole brand.”</p>
-    <div class="pin" data-a="grow" style="left:128px;top:640px;width:1664px;height:2px;background:var(--rule-red);--i:8"></div>
+    <p class="pin" data-split style="left:128px;top:300px;width:1560px;font-size:88px;line-height:1.15;font-weight:700;font-style:italic;letter-spacing:-1px;color:var(--brown);--i:3">“Five scoops told us a lot. Imagine your whole brand.”</p>
+    <div class="pin" data-a="grow" style="left:128px;top:640px;width:1664px;height:2px;background:var(--rule);--i:8"></div>
     <p class="pin body" data-a="rise" style="left:128px;top:700px;width:760px;font-size:36px;font-weight:500;--i:9">The quiz reads your 2026. Jammie’s AI reads your brand every morning.</p>
-    <p class="pin soft" data-a="rise" style="left:1032px;top:700px;width:760px;font-size:30px;line-height:1.4;--i:10">The result and “What’s Jammie?” pop-up both link to the waitlist at jammie.ai with campaign tracking tags.</p>
+    <p class="pin" data-a="rise" style="left:1032px;top:700px;width:760px;font-size:30px;line-height:1.4;color:var(--muted);--i:10">The result and “What’s Jammie?” pop-up both link to the waitlist at jammie.ai with campaign tracking tags.</p>
   </section>
 
-  <!-- 9 -->
-  <section class="slide" data-bg="cream" data-wipe="bar" aria-label="Slide 9">
+  <!-- 9 · LIVE DEMO -->
+  <section class="slide red" data-bg="red" data-wipe="full" data-section="Demo · 2 min" aria-label="9. Live demo">
+    <div class="pin bar" data-a="grow" style="left:128px;top:112px;--i:0"></div>
+    <p class="pin eyebrow" data-a="fade" style="--i:0">09 · Live demo</p>
     <h2 class="pin title" data-split style="left:128px;top:150px;width:1000px;--i:0">Live demo on your phone</h2>
-    <p class="pin" data-a="rise" style="left:128px;top:300px;width:900px;font-size:64px;line-height:1.1;font-weight:900;letter-spacing:-1px;--i:3">Scan to play</p>
+    <p class="pin" data-a="rise" style="left:128px;top:300px;width:900px;font-size:64px;line-height:1.1;font-weight:900;letter-spacing:-1px;color:var(--cream);--i:3">Scan to play</p>
     <p class="pin body" data-a="rise" style="left:128px;top:420px;width:860px;--i:4">Pick your role. Tell us about your best moment, a low point, a first, a lesson and what you’d redo.</p>
-    <p class="pin" data-a="rise" style="left:128px;top:640px;width:860px;font-size:34px;line-height:1.35;font-weight:700;color:var(--red);--i:5">You’ll get two 1080 × 1350 Bet Cards to post or download.</p>
-    <a class="pin" data-a="zoom" href="https://jam-your-2027.vercel.app/" target="_blank" rel="noopener" aria-label="Open jam-your-2027.vercel.app" style="left:1180px;top:180px;width:612px;height:612px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(69,26,19,.14);--i:3">
+    <p class="pin soft" data-a="rise" style="left:128px;top:640px;width:860px;font-size:34px;line-height:1.35;font-weight:700;--i:5">You’ll get two 1080 × 1350 Bet Cards to post or download.</p>
+    <a class="pin qr" data-a="zoom" href="https://jam-your-2027.vercel.app/" target="_blank" rel="noopener" aria-label="Open jam-your-2027.vercel.app" style="left:1180px;top:180px;width:612px;height:612px;--i:3">
       <svg width="551" height="551" viewBox="0 0 551 551" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1A1A1A" d="M0 0h133v19h-133zM190 0h19v19h-19zM247 0h57v19h-57zM323 0h19v19h-19zM418 0h133v19h-133zM0 19h19v19h-19zM114 19h19v19h-19zM152 19h38v19h-38zM285 19h19v19h-19zM323 19h19v19h-19zM418 19h19v19h-19zM532 19h19v19h-19zM0 38h19v19h-19zM38 38h57v19h-57zM114 38h19v19h-19zM152 38h19v19h-19zM190 38h19v19h-19zM228 38h19v19h-19zM266 38h19v19h-19zM304 38h19v19h-19zM342 38h57v19h-57zM418 38h19v19h-19zM456 38h57v19h-57zM532 38h19v19h-19zM0 57h19v19h-19zM38 57h57v19h-57zM114 57h19v19h-19zM152 57h95v19h-95zM266 57h38v19h-38zM323 57h19v19h-19zM361 57h38v19h-38zM418 57h19v19h-19zM456 57h57v19h-57zM532 57h19v19h-19zM0 76h19v19h-19zM38 76h57v19h-57zM114 76h19v19h-19zM171 76h38v19h-38zM247 76h57v19h-57zM342 76h38v19h-38zM418 76h19v19h-19zM456 76h57v19h-57zM532 76h19v19h-19zM0 95h19v19h-19zM114 95h19v19h-19zM247 95h38v19h-38zM304 95h19v19h-19zM380 95h19v19h-19zM418 95h19v19h-19zM532 95h19v19h-19zM0 114h133v19h-133zM152 114h19v19h-19zM190 114h19v19h-19zM228 114h19v19h-19zM266 114h19v19h-19zM304 114h19v19h-19zM342 114h19v19h-19zM380 114h19v19h-19zM418 114h133v19h-133zM152 133h19v19h-19zM228 133h38v19h-38zM361 133h38v19h-38zM0 152h19v19h-19zM114 152h19v19h-19zM152 152h19v19h-19zM190 152h57v19h-57zM266 152h38v19h-38zM323 152h19v19h-19zM380 152h57v19h-57zM475 152h57v19h-57zM76 171h19v19h-19zM228 171h19v19h-19zM266 171h19v19h-19zM361 171h57v19h-57zM437 171h38v19h-38zM494 171h38v19h-38zM0 190h57v19h-57zM95 190h38v19h-38zM152 190h19v19h-19zM209 190h19v19h-19zM323 190h38v19h-38zM399 190h76v19h-76zM0 209h19v19h-19zM57 209h38v19h-38zM152 209h38v19h-38zM266 209h57v19h-57zM342 209h38v19h-38zM399 209h19v19h-19zM437 209h19v19h-19zM475 209h19v19h-19zM38 228h38v19h-38zM114 228h19v19h-19zM228 228h57v19h-57zM304 228h19v19h-19zM361 228h19v19h-19zM418 228h38v19h-38zM532 228h19v19h-19zM57 247h19v19h-19zM95 247h19v19h-19zM133 247h19v19h-19zM247 247h38v19h-38zM342 247h38v19h-38zM418 247h19v19h-19zM456 247h19v19h-19zM513 247h38v19h-38zM19 266h38v19h-38zM76 266h19v19h-19zM114 266h95v19h-95zM228 266h133v19h-133zM418 266h95v19h-95zM19 285h38v19h-38zM76 285h38v19h-38zM152 285h76v19h-76zM247 285h57v19h-57zM380 285h38v19h-38zM437 285h19v19h-19zM494 285h19v19h-19zM532 285h19v19h-19zM57 304h19v19h-19zM114 304h19v19h-19zM171 304h57v19h-57zM266 304h19v19h-19zM323 304h19v19h-19zM380 304h19v19h-19zM475 304h38v19h-38zM0 323h57v19h-57zM76 323h19v19h-19zM133 323h19v19h-19zM190 323h19v19h-19zM285 323h19v19h-19zM342 323h38v19h-38zM399 323h76v19h-76zM494 323h57v19h-57zM0 342h38v19h-38zM76 342h19v19h-19zM114 342h19v19h-19zM171 342h19v19h-19zM209 342h133v19h-133zM361 342h38v19h-38zM418 342h19v19h-19zM456 342h38v19h-38zM532 342h19v19h-19zM0 361h19v19h-19zM57 361h38v19h-38zM152 361h19v19h-19zM190 361h19v19h-19zM228 361h19v19h-19zM266 361h19v19h-19zM361 361h19v19h-19zM399 361h19v19h-19zM456 361h19v19h-19zM0 380h19v19h-19zM76 380h19v19h-19zM114 380h19v19h-19zM171 380h38v19h-38zM228 380h19v19h-19zM285 380h57v19h-57zM380 380h95v19h-95zM494 380h57v19h-57zM152 399h38v19h-38zM228 399h38v19h-38zM285 399h19v19h-19zM323 399h76v19h-76zM456 399h38v19h-38zM0 418h133v19h-133zM190 418h114v19h-114zM361 418h38v19h-38zM418 418h19v19h-19zM456 418h57v19h-57zM0 437h19v19h-19zM114 437h19v19h-19zM171 437h19v19h-19zM247 437h19v19h-19zM342 437h19v19h-19zM380 437h19v19h-19zM456 437h19v19h-19zM513 437h19v19h-19zM0 456h19v19h-19zM38 456h57v19h-57zM114 456h19v19h-19zM171 456h19v19h-19zM228 456h38v19h-38zM285 456h19v19h-19zM342 456h152v19h-152zM513 456h38v19h-38zM0 475h19v19h-19zM38 475h57v19h-57zM114 475h19v19h-19zM209 475h57v19h-57zM285 475h95v19h-95zM399 475h19v19h-19zM475 475h38v19h-38zM532 475h19v19h-19zM0 494h19v19h-19zM38 494h57v19h-57zM114 494h19v19h-19zM171 494h57v19h-57zM285 494h57v19h-57zM361 494h38v19h-38zM418 494h114v19h-114zM0 513h19v19h-19zM114 513h19v19h-19zM209 513h38v19h-38zM266 513h19v19h-19zM304 513h19v19h-19zM342 513h19v19h-19zM418 513h19v19h-19zM475 513h38v19h-38zM532 513h19v19h-19zM0 532h133v19h-133zM152 532h38v19h-38zM209 532h19v19h-19zM247 532h57v19h-57zM323 532h19v19h-19zM399 532h38v19h-38zM494 532h19v19h-19z"/></svg>
     </a>
     <p class="pin" data-a="fade" style="left:1180px;top:830px;width:612px;font-size:34px;line-height:1.3;text-align:center;--i:7"><a class="link" href="https://jam-your-2027.vercel.app/" target="_blank" rel="noopener">jam-your-2027.vercel.app</a></p>
   </section>
 
-  <!-- 10 -->
-  <section class="slide" data-bg="cream" data-wipe="panel" aria-label="Slide 10">
+  <!-- 10 · THE ASK -->
+  <section class="slide" data-bg="cream" data-wipe="panel" data-section="Questions · 1 min" aria-label="10. The ask">
+    <a class="pin qr" data-a="zoom" href="https://jam-your-2027.vercel.app/" target="_blank" rel="noopener" aria-label="Open jam-your-2027.vercel.app" style="left:1248px;top:128px;width:300px;height:300px;--i:5">
+      <svg width="260" height="260" viewBox="0 0 551 551" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1A1A1A" d="M0 0h133v19h-133zM190 0h19v19h-19zM247 0h57v19h-57zM323 0h19v19h-19zM418 0h133v19h-133zM0 19h19v19h-19zM114 19h19v19h-19zM152 19h38v19h-38zM285 19h19v19h-19zM323 19h19v19h-19zM418 19h19v19h-19zM532 19h19v19h-19zM0 38h19v19h-19zM38 38h57v19h-57zM114 38h19v19h-19zM152 38h19v19h-19zM190 38h19v19h-19zM228 38h19v19h-19zM266 38h19v19h-19zM304 38h19v19h-19zM342 38h57v19h-57zM418 38h19v19h-19zM456 38h57v19h-57zM532 38h19v19h-19zM0 57h19v19h-19zM38 57h57v19h-57zM114 57h19v19h-19zM152 57h95v19h-95zM266 57h38v19h-38zM323 57h19v19h-19zM361 57h38v19h-38zM418 57h19v19h-19zM456 57h57v19h-57zM532 57h19v19h-19zM0 76h19v19h-19zM38 76h57v19h-57zM114 76h19v19h-19zM171 76h38v19h-38zM247 76h57v19h-57zM342 76h38v19h-38zM418 76h19v19h-19zM456 76h57v19h-57zM532 76h19v19h-19zM0 95h19v19h-19zM114 95h19v19h-19zM247 95h38v19h-38zM304 95h19v19h-19zM380 95h19v19h-19zM418 95h19v19h-19zM532 95h19v19h-19zM0 114h133v19h-133zM152 114h19v19h-19zM190 114h19v19h-19zM228 114h19v19h-19zM266 114h19v19h-19zM304 114h19v19h-19zM342 114h19v19h-19zM380 114h19v19h-19zM418 114h133v19h-133zM152 133h19v19h-19zM228 133h38v19h-38zM361 133h38v19h-38zM0 152h19v19h-19zM114 152h19v19h-19zM152 152h19v19h-19zM190 152h57v19h-57zM266 152h38v19h-38zM323 152h19v19h-19zM380 152h57v19h-57zM475 152h57v19h-57zM76 171h19v19h-19zM228 171h19v19h-19zM266 171h19v19h-19zM361 171h57v19h-57zM437 171h38v19h-38zM494 171h38v19h-38zM0 190h57v19h-57zM95 190h38v19h-38zM152 190h19v19h-19zM209 190h19v19h-19zM323 190h38v19h-38zM399 190h76v19h-76zM0 209h19v19h-19zM57 209h38v19h-38zM152 209h38v19h-38zM266 209h57v19h-57zM342 209h38v19h-38zM399 209h19v19h-19zM437 209h19v19h-19zM475 209h19v19h-19zM38 228h38v19h-38zM114 228h19v19h-19zM228 228h57v19h-57zM304 228h19v19h-19zM361 228h19v19h-19zM418 228h38v19h-38zM532 228h19v19h-19zM57 247h19v19h-19zM95 247h19v19h-19zM133 247h19v19h-19zM247 247h38v19h-38zM342 247h38v19h-38zM418 247h19v19h-19zM456 247h19v19h-19zM513 247h38v19h-38zM19 266h38v19h-38zM76 266h19v19h-19zM114 266h95v19h-95zM228 266h133v19h-133zM418 266h95v19h-95zM19 285h38v19h-38zM76 285h38v19h-38zM152 285h76v19h-76zM247 285h57v19h-57zM380 285h38v19h-38zM437 285h19v19h-19zM494 285h19v19h-19zM532 285h19v19h-19zM57 304h19v19h-19zM114 304h19v19h-19zM171 304h57v19h-57zM266 304h19v19h-19zM323 304h19v19h-19zM380 304h19v19h-19zM475 304h38v19h-38zM0 323h57v19h-57zM76 323h19v19h-19zM133 323h19v19h-19zM190 323h19v19h-19zM285 323h19v19h-19zM342 323h38v19h-38zM399 323h76v19h-76zM494 323h57v19h-57zM0 342h38v19h-38zM76 342h19v19h-19zM114 342h19v19h-19zM171 342h19v19h-19zM209 342h133v19h-133zM361 342h38v19h-38zM418 342h19v19h-19zM456 342h38v19h-38zM532 342h19v19h-19zM0 361h19v19h-19zM57 361h38v19h-38zM152 361h19v19h-19zM190 361h19v19h-19zM228 361h19v19h-19zM266 361h19v19h-19zM361 361h19v19h-19zM399 361h19v19h-19zM456 361h19v19h-19zM0 380h19v19h-19zM76 380h19v19h-19zM114 380h19v19h-19zM171 380h38v19h-38zM228 380h19v19h-19zM285 380h57v19h-57zM380 380h95v19h-95zM494 380h57v19h-57zM152 399h38v19h-38zM228 399h38v19h-38zM285 399h19v19h-19zM323 399h76v19h-76zM456 399h38v19h-38zM0 418h133v19h-133zM190 418h114v19h-114zM361 418h38v19h-38zM418 418h19v19h-19zM456 418h57v19h-57zM0 437h19v19h-19zM114 437h19v19h-19zM171 437h19v19h-19zM247 437h19v19h-19zM342 437h19v19h-19zM380 437h19v19h-19zM456 437h19v19h-19zM513 437h19v19h-19zM0 456h19v19h-19zM38 456h57v19h-57zM114 456h19v19h-19zM171 456h19v19h-19zM228 456h38v19h-38zM285 456h19v19h-19zM342 456h152v19h-152zM513 456h38v19h-38zM0 475h19v19h-19zM38 475h57v19h-57zM114 475h19v19h-19zM209 475h57v19h-57zM285 475h95v19h-95zM399 475h19v19h-19zM475 475h38v19h-38zM532 475h19v19h-19zM0 494h19v19h-19zM38 494h57v19h-57zM114 494h19v19h-19zM171 494h57v19h-57zM285 494h57v19h-57zM361 494h38v19h-38zM418 494h114v19h-114zM0 513h19v19h-19zM114 513h19v19h-19zM209 513h38v19h-38zM266 513h19v19h-19zM304 513h19v19h-19zM342 513h19v19h-19zM418 513h19v19h-19zM475 513h38v19h-38zM532 513h19v19h-19zM0 532h133v19h-133zM152 532h38v19h-38zM209 532h19v19h-19zM247 532h57v19h-57zM323 532h19v19h-19zM399 532h38v19h-38zM494 532h19v19h-19z"/></svg>
+    </a>
+    <p class="pin" data-a="fade" style="left:1580px;top:236px;width:260px;font-size:28px;line-height:1.3;font-weight:700;color:var(--cream);--i:6">Scan to play</p>
     <p class="pin big-year" data-a="year" style="left:1248px;top:660px;width:640px;--i:4">2027</p>
     <div class="pin" data-a="grow" style="left:1256px;top:928px;width:560px;height:2px;background:var(--rule-red);--i:6"></div>
     <img class="pin" data-a="fade" src="logo.png" alt="jammie.ai" style="left:128px;top:104px;width:140px;height:121px;object-fit:contain;--i:0">
@@ -238,13 +314,21 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     <p class="pin" data-a="rise" style="left:128px;top:870px;width:860px;font-size:40px;line-height:1.3;--i:7"><a class="link" href="https://jam-your-2027.vercel.app/" target="_blank" rel="noopener">Play Jam Your 2027</a></p>
   </section>
 
-  <div id="hud"><div id="hint">Use ← → or tap to move</div><div id="count">01 / 10</div><div id="progress"></div></div>
-</div>
+  <div id="hud"><div id="section">Pitch · 3 min</div><div id="timer">00:00</div><div id="count">01 / 10</div><div id="progress"></div></div>
 </div>
 <button class="nav" id="prev" aria-label="Previous slide"></button>
 <button class="nav" id="next" aria-label="Next slide"></button>
 
 <script>
+/* ───────── Fill these in when you have them. Leave null to show “—  Pending”. ───────── */
+const DATA = {
+  views: null,     // reel views, e.g. 12400
+  played: null,    // finished quizzes
+  shared: null,    // confirmed shares
+  waitlist: null   // waitlist sign-ups Jammie confirms
+};
+/* The reel: put the video in this folder as reel.mp4 and it plays inside the phone on slide 5. */
+
 (() => {
   const W = 1920, H = 1080;
   const stage = document.getElementById('stage');
@@ -253,25 +337,30 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
   const slides = [...document.querySelectorAll('.slide')];
   const count = document.getElementById('count');
   const progress = document.getElementById('progress');
-  const hint = document.getElementById('hint');
+  const sectionEl = document.getElementById('section');
+  const timerEl = document.getElementById('timer');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const COLORS = { cream: '#FFF4DE', red: '#B61028', pink: '#FFD3CA' };
   const RECTS = {
-    panel: [1152, 0, 768, 1080],
-    full:  [0, 0, 1920, 1080],
-    bar:   [128, 112, 72, 8],
-    line:  [128, 112, 1664, 8],
-    gone:  [1920, 0, 0, 1080]
+    panel: [1152, 0, 768, 1080], full: [0, 0, 1920, 1080],
+    bar: [128, 112, 72, 8], line: [128, 112, 1664, 8], gone: [1920, 0, 0, 1080]
   };
   const ins = r => `inset(${r[1]}px ${W - r[0] - r[2]}px ${H - r[1] - r[3]}px ${r[0]}px)`;
   const EASE = 'cubic-bezier(.77,0,.18,1)';
+  const fmt = n => n.toLocaleString('en-IN');
 
-  // fit the 1920x1080 stage to the window
-  function fit() {
-    const s = Math.min(innerWidth / W, innerHeight / H);
-    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
-  }
+  function fit() { stage.style.transform = `translate(-50%, -50%) scale(${Math.min(innerWidth / W, innerHeight / H)})`; }
   addEventListener('resize', fit); fit();
+
+  // numbers: show — / Pending until filled in
+  const have = k => typeof DATA[k] === 'number';
+  document.querySelectorAll('[data-key]').forEach(el => { if (have(el.dataset.key)) el.dataset.count = DATA[el.dataset.key]; });
+  document.querySelectorAll('[data-status]').forEach(el => { if (have(el.dataset.status)) el.textContent = 'Verified'; });
+  if (have('views')) document.querySelectorAll('[data-pending=views]').forEach(el => el.remove());
+  if (have('played') && have('shared') && have('waitlist')) {
+    document.querySelectorAll('[data-pending=numbers]').forEach(el => el.remove());
+    const h = document.querySelector('[data-headline=numbers]'); if (h) h.textContent = 'Played → shared → waitlist.';
+  }
 
   // split headlines into word masks
   document.querySelectorAll('[data-split]').forEach(el => {
@@ -285,16 +374,24 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     });
   });
 
-  let cur = -1, busy = false, wipeRect = RECTS.gone, timers = [];
+  // reel video, if reel.mp4 exists
+  const phone = document.getElementById('phone'), reel = document.getElementById('reel');
+  reel.addEventListener('loadeddata', () => {
+    phone.classList.add('has-video');
+    const s = document.querySelector('[data-reel]');
+    if (s.classList.contains('in')) reel.play().catch(() => {});
+  });
+  reel.addEventListener('error', () => reel.remove());
+
+  let cur = -1, busy = false, timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
   function setBg(name, ms) {
     stage.dataset.bg = name;
     const from = getComputedStyle(bg).backgroundColor;
     bg.getAnimations().forEach(a => a.cancel());
-    if (!ms) { bg.style.background = COLORS[name]; return; }
     bg.style.background = COLORS[name];
-    bg.animate([{ background: from }, { background: COLORS[name] }], { duration: ms, easing: 'ease-in-out' });
+    if (ms && !reduce) bg.animate([{ background: from }, { background: COLORS[name] }], { duration: ms, easing: 'ease-in-out' });
   }
 
   function moveWipe(frames, duration, delay = 0) {
@@ -302,32 +399,35 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     wipe.getAnimations().forEach(a => a.cancel());
     const kf = frames.map(r => ({ clipPath: ins(r) }));
     if (now && now !== 'none') kf[0] = { clipPath: now };
-    wipeRect = frames[frames.length - 1];
-    wipe.style.clipPath = ins(wipeRect);
-    if (reduce) return;
-    wipe.animate(kf, { duration, delay, easing: EASE, fill: 'backwards' });
+    wipe.style.clipPath = ins(frames[frames.length - 1]);
+    if (!reduce) wipe.animate(kf, { duration, delay, easing: EASE, fill: 'backwards' });
   }
 
   function countUp(slide, delay) {
-    const el = slide.querySelector('[data-count]'); if (!el) return;
-    const target = +el.dataset.count; el.textContent = reduce ? target : '0';
-    if (reduce) return;
-    later(() => {
-      const t0 = performance.now();
-      const tick = t => { const p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }, delay);
+    slide.querySelectorAll('[data-count]').forEach(el => {
+      const target = +el.dataset.count;
+      if (reduce) { el.textContent = fmt(target); return; }
+      el.textContent = '0';
+      later(() => {
+        const t0 = performance.now();
+        const tick = t => { const p = Math.min(1, (t - t0) / 1200); el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      }, delay);
+    });
   }
 
   function enter(slide, delay) {
     slide.style.setProperty('--d', delay + 'ms');
     slide.classList.remove('in'); void slide.offsetWidth;
     slide.classList.add('on', 'in');
-    slide.style.opacity = 1; slide.style.transform = '';
     countUp(slide, delay + 250);
+    if (slide.hasAttribute('data-reel') && phone.classList.contains('has-video')) {
+      later(() => { reel.currentTime = 0; reel.play().catch(() => {}); }, delay + 1200);
+    }
   }
 
   function leave(slide, dir) {
+    if (slide.hasAttribute('data-reel')) reel.pause && reel.pause();
     if (reduce) { slide.classList.remove('on', 'in'); return; }
     const a = slide.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' },
                              { opacity: 0, transform: `translateY(${dir > 0 ? -36 : 36}px)`, filter: 'blur(6px)' }],
@@ -335,35 +435,41 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     a.onfinish = () => { if (slide !== slides[cur]) slide.classList.remove('on', 'in'); a.cancel(); };
   }
 
+  // presenter timer (press T)
+  let t0 = null;
+  setInterval(() => {
+    if (t0 === null) return;
+    const s = Math.floor((Date.now() - t0) / 1000);
+    timerEl.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }, 500);
+
   function go(n, first) {
     if (n < 0 || n >= slides.length || n === cur || busy) return;
     const dir = n > cur ? 1 : -1;
     const from = slides[cur], to = slides[n];
     const fromW = from ? from.dataset.wipe : 'gone', toW = to.dataset.wipe;
     const toBg = to.dataset.bg, fromBg = from ? from.dataset.bg : 'cream';
-    let d; // when the new slide's content starts arriving
+    let d;
 
     timers.forEach(clearTimeout); timers = [];
     slides.forEach(s => { if (s !== from && s !== to) { s.getAnimations().forEach(a => a.cancel()); s.classList.remove('on', 'in'); } });
     if (from) leave(from, dir);
+    if (!first && t0 === null) t0 = Date.now();
 
     if (first) {
       setBg(toBg, 0);
       moveWipe([RECTS.gone, RECTS[toW]], 1300, 150);
       d = 350;
     } else if (toW === 'full' && fromW !== 'full') {
-      // red floods the screen, then the red slide's content arrives
-      moveWipe([RECTS[fromW], RECTS.full], 950, 120);
+      moveWipe([RECTS[fromW], RECTS.full], 950, 120);       // red floods the screen
       later(() => setBg(toBg, 0), 1080);
       d = 900;
     } else if (fromW === 'full' && toW !== 'full') {
-      // red screen collapses into the bar / panel and reveals the new slide
-      setBg(toBg, 0);
+      setBg(toBg, 0);                                       // red collapses into the bar / panel
       moveWipe([RECTS.full, RECTS[toW]], 1000, 260);
       d = 700;
     } else if (fromW === 'bar' && toW === 'bar') {
-      // the accent bar sweeps across the heading line and settles back
-      moveWipe([RECTS.bar, RECTS.line, RECTS.bar], 1100, 80);
+      moveWipe([RECTS.bar, RECTS.line, RECTS.bar], 1100, 80); // the bar sweeps across the heading
       if (toBg !== fromBg) setBg(toBg, 700);
       d = 380;
     } else {
@@ -376,9 +482,9 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     enter(to, d);
     cur = n;
     stage.dataset.wipe = toW;
+    sectionEl.textContent = to.dataset.section || '';
     count.textContent = String(n + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     progress.style.transform = `scaleX(${(n + 1) / slides.length})`;
-    if (n > 0) hint.style.opacity = 0;
     history.replaceState(null, '', '#' + (n + 1));
     busy = true; setTimeout(() => busy = false, reduce ? 50 : 650);
   }
@@ -391,7 +497,12 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
     else if (e.key === 'Home') go(0);
     else if (e.key === 'End') go(slides.length - 1);
+    else if (/^[1-9]$/.test(e.key)) go(+e.key - 1);
+    else if (e.key === '0') go(9);
     else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+    else if (e.key === 't' || e.key === 'T') { timerEl.classList.toggle('show'); if (t0 === null) t0 = Date.now(); }
+    else if (e.key === 'r' || e.key === 'R') { t0 = Date.now(); }
+    else if (e.key === 'm' || e.key === 'M') { reel.muted = !reel.muted; }
   });
   let tx = null, ty = null;
   addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
