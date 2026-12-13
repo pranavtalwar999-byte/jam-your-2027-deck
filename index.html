@@ -285,18 +285,23 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     });
   });
 
-  let cur = -1, busy = false, wipeRect = RECTS.gone;
+  let cur = -1, busy = false, wipeRect = RECTS.gone, timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
   function setBg(name, ms) {
     stage.dataset.bg = name;
-    if (!ms) { bg.getAnimations().forEach(a => a.cancel()); bg.style.background = COLORS[name]; return; }
     const from = getComputedStyle(bg).backgroundColor;
+    bg.getAnimations().forEach(a => a.cancel());
+    if (!ms) { bg.style.background = COLORS[name]; return; }
     bg.style.background = COLORS[name];
     bg.animate([{ background: from }, { background: COLORS[name] }], { duration: ms, easing: 'ease-in-out' });
   }
 
   function moveWipe(frames, duration, delay = 0) {
+    const now = getComputedStyle(wipe).clipPath;
+    wipe.getAnimations().forEach(a => a.cancel());
     const kf = frames.map(r => ({ clipPath: ins(r) }));
+    if (now && now !== 'none') kf[0] = { clipPath: now };
     wipeRect = frames[frames.length - 1];
     wipe.style.clipPath = ins(wipeRect);
     if (reduce) return;
@@ -307,7 +312,7 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     const el = slide.querySelector('[data-count]'); if (!el) return;
     const target = +el.dataset.count; el.textContent = reduce ? target : '0';
     if (reduce) return;
-    setTimeout(() => {
+    later(() => {
       const t0 = performance.now();
       const tick = t => { const p = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
@@ -327,7 +332,7 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     const a = slide.animate([{ opacity: 1, transform: 'none', filter: 'blur(0)' },
                              { opacity: 0, transform: `translateY(${dir > 0 ? -36 : 36}px)`, filter: 'blur(6px)' }],
                             { duration: 380, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
-    a.onfinish = () => { slide.classList.remove('on', 'in'); a.cancel(); };
+    a.onfinish = () => { if (slide !== slides[cur]) slide.classList.remove('on', 'in'); a.cancel(); };
   }
 
   function go(n, first) {
@@ -338,6 +343,8 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     const toBg = to.dataset.bg, fromBg = from ? from.dataset.bg : 'cream';
     let d; // when the new slide's content starts arriving
 
+    timers.forEach(clearTimeout); timers = [];
+    slides.forEach(s => { if (s !== from && s !== to) { s.getAnimations().forEach(a => a.cancel()); s.classList.remove('on', 'in'); } });
     if (from) leave(from, dir);
 
     if (first) {
@@ -347,7 +354,7 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     } else if (toW === 'full' && fromW !== 'full') {
       // red floods the screen, then the red slide's content arrives
       moveWipe([RECTS[fromW], RECTS.full], 950, 120);
-      setTimeout(() => setBg(toBg, 0), 1080);
+      later(() => setBg(toBg, 0), 1080);
       d = 900;
     } else if (fromW === 'full' && toW !== 'full') {
       // red screen collapses into the bar / panel and reveals the new slide
