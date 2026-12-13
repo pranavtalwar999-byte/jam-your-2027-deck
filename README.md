@@ -21,7 +21,7 @@ Pitch 3 min (1–8) · Demo 2 min (9) · Questions 1 min (10)
 
 ## Fill in before the final
 
-- **The reel:** add the video to this folder as `reel.mp4` (vertical works best). It plays inside the phone on slide 5. Press **M** to turn its sound on.
+- **The reel:** `reel.mp4` plays inside the phone on slide 5, with sound, when you arrive on the slide. Press **M** to mute or unmute. To swap it, replace `reel.mp4` (vertical works best).
 - **The numbers:** open `index.html`, find `const DATA` near the bottom, and replace `null` with the real counts:
 
 ```js

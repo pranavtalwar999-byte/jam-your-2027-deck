@@ -224,14 +224,14 @@ html,body{margin:0;height:100%;background:#1F0B07;overflow:hidden;font-family:'R
     <p class="pin soft" data-a="fade" style="left:128px;top:830px;width:300px;font-size:22px;font-weight:700;letter-spacing:4px;text-transform:uppercase;--i:9">Reel views</p>
     <p class="pin" data-a="rise" data-key="views" style="left:128px;top:866px;width:500px;font-size:88px;line-height:1;font-weight:900;letter-spacing:-2px;color:var(--cream);--i:10">—</p>
     <p class="pin note" data-a="fade" data-pending="views" style="left:560px;top:880px;width:520px;--i:11">[Instagram reel link and views pending.]</p>
-    <div class="pin phone" id="phone" data-a="phone" style="left:1320px;top:100px;width:460px;height:880px;--i:2">
+    <div class="pin phone" id="phone" data-a="phone" style="left:1290px;top:100px;width:509px;height:880px;--i:2">
       <div class="screen">
         <div class="poster">
           <p style="font-size:44px;line-height:1.15;font-weight:900;color:var(--red)">Who’s unwrapping 2026?</p>
           <div><div style="height:2px;background:var(--rule);margin-bottom:20px"></div><p style="font-size:30px;line-height:1.25;font-weight:700">Your year in five questions.</p></div>
         </div>
         <div class="play"></div>
-        <video id="reel" src="reel.mp4" muted playsinline loop preload="auto"></video>
+        <video id="reel" src="reel.mp4" muted playsinline loop preload="auto" aria-label="Jam Your 2027 reel"></video>
       </div>
     </div>
   </section>
@@ -327,7 +327,7 @@ const DATA = {
   shared: null,    // confirmed shares
   waitlist: null   // waitlist sign-ups Jammie confirms
 };
-/* The reel: put the video in this folder as reel.mp4 and it plays inside the phone on slide 5. */
+/* The reel: reel.mp4 in this folder plays inside the phone on slide 5, with sound. Press M to mute or unmute. */
 
 (() => {
   const W = 1920, H = 1080;
@@ -379,7 +379,7 @@ const DATA = {
   reel.addEventListener('loadeddata', () => {
     phone.classList.add('has-video');
     const s = document.querySelector('[data-reel]');
-    if (s.classList.contains('in')) reel.play().catch(() => {});
+    if (s.classList.contains('in')) { reel.muted = true; reel.play().catch(() => {}); }
   });
   reel.addEventListener('error', () => reel.remove());
 
@@ -422,7 +422,10 @@ const DATA = {
     slide.classList.add('on', 'in');
     countUp(slide, delay + 250);
     if (slide.hasAttribute('data-reel') && phone.classList.contains('has-video')) {
-      later(() => { reel.currentTime = 0; reel.play().catch(() => {}); }, delay + 1200);
+      later(() => {
+        reel.currentTime = 0; reel.muted = false;
+        reel.play().catch(() => { reel.muted = true; reel.play().catch(() => {}); });
+      }, delay + 1200);
     }
   }
 
